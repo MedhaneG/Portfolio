@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply text-gray-300 antialiased;
+    background-color: #080808;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  section[id] { scroll-margin-top: 80px; }
+  ::selection { @apply bg-accent/20 text-accent; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #080808; }
+  ::-webkit-scrollbar-thumb { @apply bg-dark-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-accent/50; }
+}
+
+@layer components {
+  /* ─── Section heading pill ─── */
+  .section-heading {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-8 font-mono;
+    @apply border border-accent/30 rounded-full px-4 py-1.5 w-fit;
+  }
+
+  .section-pill {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(249, 115, 22, 0.4);
+    border-radius: 999px;
+    padding: 8px 17px;
+    color: #f97316;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-family: var(--font-mono), 'JetBrains Mono', monospace;
+    margin-bottom: 32px;
+  }
+
+  /* ─── Glass card (used by other sections) ─── */
+  .glass-card {
+    @apply bg-dark-card border border-dark-border rounded-2xl transition-all duration-300;
+  }
+  .glass-card:hover {
+    @apply border-accent/30;
+  }
+
+  /* ─── Portfolio grid: 3 independent columns ─── */
+  .section-container {
+    width: min(1120px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .portfolio-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  /* ─── Portfolio card ─── */
+  .portfolio-card {
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 22px 22px 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .portfolio-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(249, 115, 22, 0.32);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+  }
+
+  /* ─── Skill badges ─── */
+  .skill-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 27px;
+    padding: 5px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #9eb0c5;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    cursor: default;
+  }
+  .skill-badge:hover {
+    color: #ff8a2b;
+    border-color: rgba(255, 122, 24, 0.45);
+    background: rgba(255, 122, 24, 0.07);
+    transform: translateY(-1px);
+  }
+
+  /* ─── Contact CTA card ─── */
+  .contact-cta-card {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.04) 0%, rgba(17, 17, 17, 1) 100%);
+    border-color: rgba(249, 115, 22, 0.18);
+  }
+  .contact-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff681c, #ff9a38);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 8px 26px rgba(255, 111, 24, 0.32);
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+  .contact-cta-button:hover {
+    box-shadow: 0 12px 32px rgba(255, 111, 24, 0.45);
+    transform: translateY(-1px);
+  }
+
+  /* ─── Tech icons grid ─── */
+  .orange-glow {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.1);
+  }
+
+  .tech-icon-btn {
+    @apply w-12 h-12 rounded-xl bg-dark-card border border-dark-border flex items-center justify-center
+           text-gray-400 transition-all duration-200 cursor-pointer relative;
+  }
+  .tech-icon-btn:hover {
+    @apply border-accent text-accent;
+  }
+}
+
+/* ─── Infinite Tech Marquee ─── */
+.tech-marquee {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(8, 8, 8, 0.8);
+}
+
+.tech-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding: 0 40px;
+  animation: tech-scroll 35s linear infinite;
+  flex-shrink: 0;
+}
+
+.tech-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  cursor: default;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.tech-item:hover {
+  color: #f97316;
+  transform: translateY(-2px) scale(1.03);
+}
+
+.tech-item-icon {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 180ms ease;
+  line-height: 1;
+}
+
+.tech-item:hover .tech-item-icon {
+  color: #f97316;
+}
+
+.tech-item-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.tech-item:hover .tech-item-name {
+  color: #f97316;
+}
+
+@keyframes tech-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1023px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tech-marquee-track {
+    gap: 50px;
+  }
+  .tech-item-icon { font-size: 18px; }
+  .tech-item-name { font-size: 13px; }
+}
+
+@media (max-width: 699px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-card {
+    padding: 18px 16px 20px;
+  }
+  .section-container {
+    width: calc(100% - 32px);
+  }
+  .tech-marquee-track {
+    gap: 36px;
+    padding: 0 16px;
+  }
+  .tech-item-icon { font-size: 16px; }
+  .tech-item-name { font-size: 12px; }
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .tech-marquee-track {
+    animation: none !important;
+  }
+  .tech-marquee {
+    overflow-x: auto;
+  }
+}
+
+/* ─── Firefox scrollbar ─── */
+html { scrollbar-width: thin; scrollbar-color: #1f1f1f #080808; }
